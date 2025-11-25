@@ -6,15 +6,15 @@
     <title>Suchý zip ve světě | Velcro Dictionary</title>
 
     <!-- SEO Meta Tags -->
-    <meta name="description" content="Jak se říká suchý zip v různých jazycích? Objevte zajímavé názvy pro Velcro z celého světa - od německého Klettverschluss po řecké χριτς χρατς.">
-    <meta name="keywords" content="suchý zip, velcro, klettverschluss, hook and loop, překlady, jazyky">
+    <meta name="description" content="Jak se říká suchý zip v různých jazycích? Objevte 30+ zajímavých názvů pro Velcro z celého světa - od německého Klettverschluss po japonské マジックテープ.">
+    <meta name="keywords" content="suchý zip, velcro, klettverschluss, hook and loop, překlady, jazyky, biomimikry, lopuch">
     <meta name="author" content="Velcro Dictionary">
     <meta name="robots" content="index, follow">
 
     <!-- Open Graph -->
     <meta property="og:type" content="website">
     <meta property="og:title" content="Suchý zip ve světě | Velcro Dictionary">
-    <meta property="og:description" content="Jak se říká suchý zip v různých jazycích? Objevte zajímavé názvy pro Velcro z celého světa.">
+    <meta property="og:description" content="Jak se říká suchý zip v různých jazycích? Objevte 30+ zajímavých názvů pro Velcro z celého světa.">
     <meta property="og:locale" content="cs_CZ">
 
     <!-- Twitter Card -->
@@ -26,7 +26,7 @@
     <meta name="theme-color" content="#21808d" media="(prefers-color-scheme: light)">
     <meta name="theme-color" content="#32b8c6" media="(prefers-color-scheme: dark)">
 
-    <!-- Favicon placeholder - nahraďte vlastním -->
+    <!-- Favicon -->
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
 
     <style>
@@ -44,6 +44,20 @@
             --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
             --radius-base: 8px;
             --radius-lg: 12px;
+
+            /* Category colors */
+            --cat-burdock: rgba(76, 175, 80, 0.15);
+            --cat-burdock-text: rgba(46, 125, 50, 1);
+            --cat-sound: rgba(156, 39, 176, 0.15);
+            --cat-sound-text: rgba(123, 31, 162, 1);
+            --cat-hedgehog: rgba(255, 152, 0, 0.15);
+            --cat-hedgehog-text: rgba(230, 81, 0, 1);
+            --cat-brand: rgba(33, 150, 243, 0.15);
+            --cat-brand-text: rgba(21, 101, 192, 1);
+            --cat-descriptive: rgba(121, 85, 72, 0.15);
+            --cat-descriptive-text: rgba(93, 64, 55, 1);
+            --cat-magic: rgba(233, 30, 99, 0.15);
+            --cat-magic-text: rgba(173, 20, 87, 1);
         }
 
         @media (prefers-color-scheme: dark) {
@@ -57,6 +71,19 @@
                 --color-border: rgba(119, 124, 124, 0.3);
                 --color-card-border: rgba(119, 124, 124, 0.15);
                 --color-focus: rgba(50, 184, 198, 0.4);
+
+                --cat-burdock: rgba(76, 175, 80, 0.25);
+                --cat-burdock-text: rgba(129, 199, 132, 1);
+                --cat-sound: rgba(156, 39, 176, 0.25);
+                --cat-sound-text: rgba(206, 147, 216, 1);
+                --cat-hedgehog: rgba(255, 152, 0, 0.25);
+                --cat-hedgehog-text: rgba(255, 183, 77, 1);
+                --cat-brand: rgba(33, 150, 243, 0.25);
+                --cat-brand-text: rgba(100, 181, 246, 1);
+                --cat-descriptive: rgba(121, 85, 72, 0.25);
+                --cat-descriptive-text: rgba(188, 170, 164, 1);
+                --cat-magic: rgba(233, 30, 99, 0.25);
+                --cat-magic-text: rgba(244, 143, 177, 1);
             }
         }
 
@@ -78,7 +105,6 @@
             min-height: 100vh;
         }
 
-        /* Skip link pro přístupnost */
         .skip-link {
             position: absolute;
             top: -40px;
@@ -97,7 +123,7 @@
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 
@@ -118,9 +144,89 @@
             margin: 0;
         }
 
+        /* Stats bar */
+        .stats-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 16px;
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+        }
+
+        .stat-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .stat-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Fun fact */
+        .fun-fact {
+            background: linear-gradient(135deg, var(--color-primary) 0%, rgba(33, 128, 141, 0.8) 100%);
+            color: white;
+            padding: 16px 20px;
+            border-radius: var(--radius-lg);
+            margin-bottom: 24px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .fun-fact-icon {
+            font-size: 24px;
+            flex-shrink: 0;
+        }
+
+        .fun-fact-content {
+            flex: 1;
+        }
+
+        .fun-fact-label {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            opacity: 0.9;
+            margin-bottom: 4px;
+        }
+
+        .fun-fact-text {
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 0;
+        }
+
+        .fun-fact-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background 150ms;
+            flex-shrink: 0;
+        }
+
+        .fun-fact-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Search and filters */
         .search-box {
             margin-bottom: 16px;
-            position: relative;
         }
 
         .search-input {
@@ -144,6 +250,59 @@
             box-shadow: 0 0 0 3px var(--color-focus);
         }
 
+        .filter-section {
+            margin-bottom: 16px;
+        }
+
+        .filter-label {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .filter-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .filter-btn {
+            padding: 6px 12px;
+            font-size: 13px;
+            border: 1px solid var(--color-border);
+            border-radius: 20px;
+            background: var(--color-surface);
+            color: var(--color-text-secondary);
+            cursor: pointer;
+            transition: all 150ms;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        .filter-btn.active {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: white;
+        }
+
+        .filter-btn .count {
+            background: rgba(0, 0, 0, 0.1);
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 11px;
+        }
+
+        .filter-btn.active .count {
+            background: rgba(255, 255, 255, 0.2);
+        }
+
         .results-count {
             font-size: 14px;
             color: var(--color-text-secondary);
@@ -153,7 +312,7 @@
 
         .grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
             gap: 16px;
             margin-bottom: 48px;
         }
@@ -165,6 +324,7 @@
             padding: 20px;
             box-shadow: var(--shadow-sm);
             transition: box-shadow 250ms, transform 250ms;
+            position: relative;
         }
 
         .card:hover {
@@ -172,34 +332,79 @@
             transform: translateY(-2px);
         }
 
-        .card:focus-within {
-            box-shadow: 0 0 0 3px var(--color-focus);
-        }
-
         .card.hidden {
             display: none;
         }
 
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 12px;
+        }
+
         .flag {
             font-size: 36px;
-            margin-bottom: 12px;
-            display: block;
             line-height: 1;
+        }
+
+        .origin-badge {
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-weight: 500;
+        }
+
+        .origin-burdock {
+            background: var(--cat-burdock);
+            color: var(--cat-burdock-text);
+        }
+
+        .origin-sound {
+            background: var(--cat-sound);
+            color: var(--cat-sound-text);
+        }
+
+        .origin-hedgehog {
+            background: var(--cat-hedgehog);
+            color: var(--cat-hedgehog-text);
+        }
+
+        .origin-brand {
+            background: var(--cat-brand);
+            color: var(--cat-brand-text);
+        }
+
+        .origin-descriptive {
+            background: var(--cat-descriptive);
+            color: var(--cat-descriptive-text);
+        }
+
+        .origin-magic {
+            background: var(--cat-magic);
+            color: var(--cat-magic-text);
         }
 
         .language {
             font-size: 14px;
             font-weight: 600;
             color: var(--color-primary);
-            margin-bottom: 8px;
+            margin-bottom: 6px;
         }
 
         .term {
             font-size: 20px;
             font-weight: 600;
             color: var(--color-text);
-            margin-bottom: 8px;
+            margin-bottom: 4px;
             word-break: break-word;
+        }
+
+        .pronunciation {
+            font-size: 13px;
+            color: var(--color-text-secondary);
+            margin-bottom: 8px;
+            font-family: 'Segoe UI', sans-serif;
         }
 
         .literal {
@@ -225,18 +430,31 @@
             }
         }
 
+        /* Info sections */
+        .info-sections {
+            display: grid;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
         .info {
             background: var(--color-surface);
             border: 1px solid var(--color-card-border);
             border-radius: var(--radius-lg);
             padding: 24px;
-            margin-bottom: 32px;
         }
 
         .info h2 {
             font-size: 20px;
             margin: 0 0 16px 0;
             color: var(--color-text);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info h2 .icon {
+            font-size: 24px;
         }
 
         .info-grid {
@@ -253,12 +471,65 @@
         .info-label {
             font-weight: 600;
             color: var(--color-text);
-            min-width: 100px;
+            min-width: 120px;
         }
 
         .info-value {
             color: var(--color-text-secondary);
             flex: 1;
+        }
+
+        /* Facts list */
+        .facts-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: 12px;
+        }
+
+        .facts-list li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .facts-list .fact-icon {
+            flex-shrink: 0;
+            font-size: 18px;
+        }
+
+        .highlight {
+            color: var(--color-primary);
+            font-weight: 600;
+        }
+
+        /* Origin legend */
+        .origin-legend {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+        }
+
+        .legend-icon {
+            font-size: 18px;
+        }
+
+        .legend-badge {
+            font-size: 11px;
+            padding: 3px 8px;
+            border-radius: 10px;
         }
 
         footer {
@@ -278,7 +549,6 @@
             text-decoration: underline;
         }
 
-        /* No results message */
         .no-results {
             text-align: center;
             padding: 48px 24px;
@@ -305,6 +575,11 @@
                 font-size: 24px;
             }
 
+            .stats-bar {
+                flex-direction: column;
+                gap: 12px;
+            }
+
             .info-item {
                 flex-direction: column;
                 gap: 4px;
@@ -313,9 +588,12 @@
             .info-label {
                 min-width: auto;
             }
+
+            .fun-fact {
+                flex-direction: column;
+            }
         }
 
-        /* Redukce animací pro uživatele s preferencí */
         @media (prefers-reduced-motion: reduce) {
             * {
                 transition-duration: 0.01ms !important;
@@ -331,7 +609,6 @@
             }
         }
 
-        /* Print styles */
         @media print {
             body {
                 background: white;
@@ -340,7 +617,9 @@
 
             .search-box,
             .results-count,
-            .skip-link {
+            .skip-link,
+            .filter-section,
+            .fun-fact {
                 display: none;
             }
 
@@ -362,236 +641,694 @@
         </header>
 
         <main id="main-content">
+            <!-- Statistics -->
+            <div class="stats-bar" aria-label="Statistiky">
+                <div class="stat-item">
+                    <span class="stat-number" id="totalTerms">0</span>
+                    <span class="stat-label">termínů</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalLanguages">0</span>
+                    <span class="stat-label">jazyků</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number" id="totalOrigins">6</span>
+                    <span class="stat-label">typů inspirace</span>
+                </div>
+            </div>
+
+            <!-- Fun fact -->
+            <div class="fun-fact" role="complementary" aria-label="Zajímavost">
+                <span class="fun-fact-icon" aria-hidden="true">💡</span>
+                <div class="fun-fact-content">
+                    <div class="fun-fact-label">Věděli jste?</div>
+                    <p class="fun-fact-text" id="funFactText"></p>
+                </div>
+                <button class="fun-fact-btn" id="nextFactBtn" aria-label="Další zajímavost">Další</button>
+            </div>
+
+            <!-- Search -->
             <div class="search-box">
                 <input
                     type="search"
                     class="search-input"
                     id="searchInput"
-                    placeholder="Hledat jazyk nebo termín..."
+                    placeholder="Hledat jazyk, termín nebo význam..."
                     aria-label="Vyhledávání v databázi termínů"
-                    aria-describedby="resultsCount"
                     autocomplete="off"
                 >
+            </div>
+
+            <!-- Category filters -->
+            <div class="filter-section">
+                <span class="filter-label">Filtrovat podle inspirace názvu:</span>
+                <div class="filter-buttons" id="filterButtons" role="group" aria-label="Filtry kategorií">
+                    <button class="filter-btn active" data-filter="all">Všechny</button>
+                </div>
             </div>
 
             <p class="results-count" id="resultsCount" aria-live="polite"></p>
 
             <div class="grid" id="cardGrid" role="list"></div>
 
-            <section class="info" aria-labelledby="info-heading">
-                <h2 id="info-heading">O suchém zipu</h2>
-                <div class="info-grid">
-                    <div class="info-item">
-                        <span class="info-label">Vynálezce:</span>
-                        <span class="info-value">Georges de Mestral (Švýcarsko, 1948)</span>
+            <!-- Info sections -->
+            <div class="info-sections">
+                <!-- About -->
+                <section class="info" aria-labelledby="info-heading">
+                    <h2 id="info-heading"><span class="icon">📖</span> O suchém zipu</h2>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <span class="info-label">Vynálezce:</span>
+                            <span class="info-value">Georges de Mestral (Švýcarsko, 1941 – nápad, 1955 – patent)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Inspirace:</span>
+                            <span class="info-value">Úbory lopuchu (Arctium), které se přichytávaly na srst psa Milky a oblečení během procházky v Alpách</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Název VELCRO:</span>
+                            <span class="info-value">Z francouzských slov "velours" (samet) + "crochet" (háček)</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Princip:</span>
+                            <span class="info-value">Dvě textilní vrstvy – jedna s háčky, druhá se smyčkami. Biomimikry v praxi!</span>
+                        </div>
+                        <div class="info-item">
+                            <span class="info-label">Vývoj:</span>
+                            <span class="info-value">Trval 8 let. Bavlna se rychle opotřebovávala, až nylon vyřešil problém.</span>
+                        </div>
                     </div>
-                    <div class="info-item">
-                        <span class="info-label">Inspirace:</span>
-                        <span class="info-value">Úbory lopuchu (Arctium), které se přichytávaly na srst psa a oblečení během procházky v Alpách</span>
+                </section>
+
+                <!-- NASA facts -->
+                <section class="info" aria-labelledby="nasa-heading">
+                    <h2 id="nasa-heading"><span class="icon">🚀</span> Suchý zip a NASA</h2>
+                    <ul class="facts-list">
+                        <li>
+                            <span class="fact-icon">🌙</span>
+                            <span>Apollo 11 mělo <span class="highlight">3 300 cm²</span> suchého zipu uvnitř i vně modulu</span>
+                        </li>
+                        <li>
+                            <span class="fact-icon">👃</span>
+                            <span>Astronauti si lepili suchý zip <span class="highlight">dovnitř helmy na škrábání nosu</span> během 8hodinových výstupů</span>
+                        </li>
+                        <li>
+                            <span class="fact-icon">🍫</span>
+                            <span>Apollo 15–17: Suchým zipem byly připevněny <span class="highlight">sáčky se svačinou</span> uvnitř límce skafandru</span>
+                        </li>
+                        <li>
+                            <span class="fact-icon">⌚</span>
+                            <span>Hodinky Davida Scotta s páskem na suchý zip z Měsíce se prodaly za <span class="highlight">1,3 milionu USD</span></span>
+                        </li>
+                        <li>
+                            <span class="fact-icon">🔥</span>
+                            <span>Speciální verze pro vnějšek kapsle vydržela teploty až <span class="highlight">232 °C</span></span>
+                        </li>
+                        <li>
+                            <span class="fact-icon">❌</span>
+                            <span><span class="highlight">NASA suchý zip nevynalezla</span> – častý mýtus! Jen ho popularizovala.</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Fun facts -->
+                <section class="info" aria-labelledby="facts-heading">
+                    <h2 id="facts-heading"><span class="icon">🎯</span> Zajímavosti</h2>
+                    <ul class="facts-list">
+                        <li>
+                            <span class="fact-icon">💪</span>
+                            <span><span class="highlight">5 cm²</span> suchého zipu udrží až <span class="highlight">80 kg</span>!</span>
+                        </li>
+                        <li>
+                            <span class="fact-icon">🤫</span>
+                            <span>Americká armáda používá <span class="highlight">tichý suchý zip</span> (o 95 % tišší) – výroba je utajená</span>
+                        </li>
+                        <li>
+                            <span class="fact-icon">📺</span>
+                            <span>V roce 1984 David Letterman vystoupil v obleku pokrytém suchým zipem a <span class="highlight">skákal na stěnu</span></span>
+                        </li>
+                        <li>
+                            <span class="fact-icon">✈️</span>
+                            <span>De Mestral vynalezl v <span class="highlight">12 letech</span> patentované hračkové letadlo</span>
+                        </li>
+                        <li>
+                            <span class="fact-icon">🏆</span>
+                            <span>V roce <span class="highlight">1990</span> byl uveden do National Inventors Hall of Fame</span>
+                        </li>
+                        <li>
+                            <span class="fact-icon">👔</span>
+                            <span>Módní průmysl suchý zip <span class="highlight">zpočátku odmítal</span> jako "nemoderní"</span>
+                        </li>
+                    </ul>
+                </section>
+
+                <!-- Origin legend -->
+                <section class="info" aria-labelledby="legend-heading">
+                    <h2 id="legend-heading"><span class="icon">🏷️</span> Původ názvů podle inspirace</h2>
+                    <p style="color: var(--color-text-secondary); font-size: 14px; margin-bottom: 16px;">
+                        Jazyky pojmenovaly suchý zip podle různých asociací:
+                    </p>
+                    <div class="origin-legend">
+                        <div class="legend-item">
+                            <span class="legend-icon">🌿</span>
+                            <span class="legend-badge origin-burdock">Lopuch</span>
+                            <span>– podle rostliny</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-icon">🔊</span>
+                            <span class="legend-badge origin-sound">Zvuk</span>
+                            <span>– podle zvuku trhání</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-icon">🦔</span>
+                            <span class="legend-badge origin-hedgehog">Ježek</span>
+                            <span>– podle zvířete</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-icon">🏷️</span>
+                            <span class="legend-badge origin-brand">Značka</span>
+                            <span>– obchodní název Velcro</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-icon">📝</span>
+                            <span class="legend-badge origin-descriptive">Popis</span>
+                            <span>– popisný název</span>
+                        </div>
+                        <div class="legend-item">
+                            <span class="legend-icon">✨</span>
+                            <span class="legend-badge origin-magic">Magie</span>
+                            <span>– "magická páska"</span>
+                        </div>
                     </div>
-                    <div class="info-item">
-                        <span class="info-label">Název VELCRO:</span>
-                        <span class="info-value">Pochází z francouzských slov "velours" (samet) a "crochet" (háček)</span>
-                    </div>
-                    <div class="info-item">
-                        <span class="info-label">Princip:</span>
-                        <span class="info-value">Dvě textilní vrstvy – jedna s háčky, druhá se smyčkami. Háčky se zachytávají do smyček a vytvářejí pevné, ale snadno rozepínatelné spojení.</span>
-                    </div>
-                </div>
-            </section>
+                </section>
+            </div>
         </main>
 
         <footer>
-            <p>Vytvořeno s láskou k jazykům</p>
+            <p>Vytvořeno s láskou k jazykům a biomimikry</p>
         </footer>
     </div>
 
     <script>
         const data = [
+            // Angličtina
+            {
+                flag: '🇬🇧',
+                language: 'Angličtina',
+                langCode: 'en',
+                term: 'velcro',
+                pronunciation: '[ˈvelkrəʊ]',
+                literal: 'obchodní název',
+                type: 'běžné',
+                origin: 'brand'
+            },
+            {
+                flag: '🇬🇧',
+                language: 'Angličtina',
+                langCode: 'en',
+                term: 'hook-and-loop fastener',
+                pronunciation: null,
+                literal: 'háček a smyčka',
+                type: 'oficiální',
+                origin: 'descriptive'
+            },
+            // Arabština
+            {
+                flag: '🇸🇦',
+                language: 'Arabština',
+                langCode: 'ar',
+                term: 'شريط لاصق',
+                pronunciation: '[šarīṭ lāṣiq]',
+                literal: 'lepicí pásek',
+                type: 'běžné',
+                origin: 'descriptive'
+            },
+            // Čeština
             {
                 flag: '🇨🇿',
                 language: 'Čeština',
+                langCode: 'cs',
                 term: 'suchý zip',
+                pronunciation: '[ˈsuxiː ˈzɪp]',
                 literal: 'suchý = dry, zip = zipper',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'descriptive'
             },
+            // Čínština
+            {
+                flag: '🇨🇳',
+                language: 'Čínština',
+                langCode: 'zh',
+                term: '魔术贴',
+                pronunciation: '[móshù tiē]',
+                literal: 'magická nálepka',
+                type: 'běžné',
+                origin: 'magic'
+            },
+            {
+                flag: '🇨🇳',
+                language: 'Čínština',
+                langCode: 'zh',
+                term: '尼龙搭扣',
+                pronunciation: '[nílóng dākòu]',
+                literal: 'nylonová přezka',
+                type: 'oficiální',
+                origin: 'descriptive'
+            },
+            // Dánština
             {
                 flag: '🇩🇰',
                 language: 'Dánština',
+                langCode: 'da',
                 term: 'velcro',
+                pronunciation: '[ˈvelkʁo]',
                 literal: 'obchodní název',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'brand'
             },
+            // Estonština
             {
                 flag: '🇪🇪',
                 language: 'Estonština',
+                langCode: 'et',
                 term: 'takjapael',
+                pronunciation: '[ˈtɑkjɑpɑel]',
                 literal: 'takja = lopuch, pael = stuha',
-                type: 'oficiální'
+                type: 'oficiální',
+                origin: 'burdock'
             },
             {
                 flag: '🇪🇪',
                 language: 'Estonština',
+                langCode: 'et',
                 term: 'käristi',
+                pronunciation: '[ˈkæristi]',
                 literal: 'od slovesa käristama = trhat (hlučně)',
-                type: 'hovorové'
+                type: 'hovorové',
+                origin: 'sound'
             },
+            // Finština
             {
                 flag: '🇫🇮',
                 language: 'Finština',
+                langCode: 'fi',
                 term: 'tarranauha',
+                pronunciation: '[ˈtɑrːɑˌnɑuhɑ]',
                 literal: 'tarra = nálepka, nauha = stuha',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'descriptive'
             },
+            // Francouzština
             {
                 flag: '🇫🇷',
                 language: 'Francouzština',
+                langCode: 'fr',
                 term: 'velcro',
-                literal: 'obchodní název (dospělí)',
-                type: 'běžné'
-            },
-            {
-                flag: '🇫🇷',
-                language: 'Francouzština',
-                term: 'scratch',
-                literal: 'zvuk při rozepnutí (děti)',
-                type: 'hovorové'
-            },
-            {
-                flag: '🇮🇹',
-                language: 'Italština',
-                term: 'chiusura a strappo',
-                literal: 'chiusura = uzávěr, strappo = trhnutí',
-                type: 'oficiální'
-            },
-            {
-                flag: '🇮🇹',
-                language: 'Italština',
-                term: 'velcro',
+                pronunciation: '[velˈkʁo]',
                 literal: 'obchodní název',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'brand'
             },
+            {
+                flag: '🇫🇷',
+                language: 'Francouzština',
+                langCode: 'fr',
+                term: 'scratch',
+                pronunciation: '[skʁatʃ]',
+                literal: 'zvuk při rozepnutí (dětský výraz)',
+                type: 'hovorové',
+                origin: 'sound'
+            },
+            // Hebrejština
+            {
+                flag: '🇮🇱',
+                language: 'Hebrejština',
+                langCode: 'he',
+                term: 'סקוטש',
+                pronunciation: '[skotš]',
+                literal: 'převzato z angličtiny (Scotch)',
+                type: 'běžné',
+                origin: 'brand'
+            },
+            // Chorvatština
+            {
+                flag: '🇭🇷',
+                language: 'Chorvatština',
+                langCode: 'hr',
+                term: 'čičak traka',
+                pronunciation: '[ˈtʃitʃak ˈtraka]',
+                literal: 'čičak = lopuch, traka = páska',
+                type: 'běžné',
+                origin: 'burdock'
+            },
+            // Islandština
+            {
+                flag: '🇮🇸',
+                language: 'Islandština',
+                langCode: 'is',
+                term: 'krækjuband',
+                pronunciation: '[ˈkraiːkjʏˌpant]',
+                literal: 'krækja = háček, band = pás',
+                type: 'běžné',
+                origin: 'descriptive'
+            },
+            // Italština
+            {
+                flag: '🇮🇹',
+                language: 'Italština',
+                langCode: 'it',
+                term: 'velcro',
+                pronunciation: '[ˈvelkro]',
+                literal: 'obchodní název',
+                type: 'běžné',
+                origin: 'brand'
+            },
+            {
+                flag: '🇮🇹',
+                language: 'Italština',
+                langCode: 'it',
+                term: 'chiusura a strappo',
+                pronunciation: '[kjuˈzura a ˈstrappo]',
+                literal: 'chiusura = uzávěr, strappo = trhnutí',
+                type: 'oficiální',
+                origin: 'sound'
+            },
+            // Japonština
+            {
+                flag: '🇯🇵',
+                language: 'Japonština',
+                langCode: 'ja',
+                term: 'マジックテープ',
+                pronunciation: '[madžikku tēpu]',
+                literal: 'magická páska (ochranná známka)',
+                type: 'běžné',
+                origin: 'magic'
+            },
+            {
+                flag: '🇯🇵',
+                language: 'Japonština',
+                langCode: 'ja',
+                term: '面ファスナー',
+                pronunciation: '[men fasunā]',
+                literal: 'plošný upevňovač',
+                type: 'oficiální',
+                origin: 'descriptive'
+            },
+            // Korejština
+            {
+                flag: '🇰🇷',
+                language: 'Korejština',
+                langCode: 'ko',
+                term: '찍찍이',
+                pronunciation: '[čikčiki]',
+                literal: 'zvukomalebné – zvuk trhání',
+                type: 'hovorové',
+                origin: 'sound'
+            },
+            // Litevština
+            {
+                flag: '🇱🇹',
+                language: 'Litevština',
+                langCode: 'lt',
+                term: 'lipdukas',
+                pronunciation: '[ˈlʲɪpdukas]',
+                literal: 'od lipti = lepit',
+                type: 'hovorové',
+                origin: 'descriptive'
+            },
+            // Lucemburština
             {
                 flag: '🇱🇺',
                 language: 'Lucemburština',
+                langCode: 'lb',
                 term: 'Ritsch-Ratsch',
+                pronunciation: '[ʁɪtʃ ʁatʃ]',
                 literal: 'zvukomalebné (zvuk trhání)',
-                type: 'hovorové'
+                type: 'hovorové',
+                origin: 'sound'
             },
+            // Maďarština
             {
                 flag: '🇭🇺',
                 language: 'Maďarština',
+                langCode: 'hu',
                 term: 'tépőzár',
+                pronunciation: '[ˈteːpøːzaːr]',
                 literal: 'tépő = trhací, zár = zámek',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'sound'
             },
+            // Němčina
             {
                 flag: '🇩🇪',
                 language: 'Němčina',
+                langCode: 'de',
                 term: 'Klettverschluss',
+                pronunciation: '[ˈklɛtfɛɐ̯ˌʃlʊs]',
                 literal: 'Klette = lopuch, Verschluss = zámek',
-                type: 'oficiální'
+                type: 'oficiální',
+                origin: 'burdock'
             },
+            // Nizozemština
             {
                 flag: '🇳🇱',
                 language: 'Nizozemština',
+                langCode: 'nl',
                 term: 'klittenband',
+                pronunciation: '[ˈklɪtə(n)bɑnt]',
                 literal: 'klitte = lopuch, band = pás',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'burdock'
             },
+            // Norština
             {
                 flag: '🇳🇴',
                 language: 'Norština',
+                langCode: 'no',
                 term: 'borrelås',
+                pronunciation: '[ˈbɔrːəˌloːs]',
                 literal: 'borre = lopuch, lås = zámek',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'burdock'
             },
+            // Polština
             {
                 flag: '🇵🇱',
                 language: 'Polština',
-                term: 'rzepy',
+                langCode: 'pl',
+                term: 'rzep',
+                pronunciation: '[ʐɛp]',
                 literal: 'od názvu rostliny lopuch (rzep)',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'burdock'
             },
+            // Portugalština
+            {
+                flag: '🇵🇹',
+                language: 'Portugalština',
+                langCode: 'pt',
+                term: 'velcro',
+                pronunciation: '[ˈvɛlkɾu]',
+                literal: 'obchodní název',
+                type: 'běžné',
+                origin: 'brand'
+            },
+            // Rumunština
             {
                 flag: '🇷🇴',
                 language: 'Rumunština',
+                langCode: 'ro',
                 term: 'arici',
+                pronunciation: '[aˈrit͡ʃʲ]',
                 literal: 'arici = ježek',
-                type: 'hovorové'
+                type: 'hovorové',
+                origin: 'hedgehog'
             },
+            // Ruština
+            {
+                flag: '🇷🇺',
+                language: 'Ruština',
+                langCode: 'ru',
+                term: 'липучка',
+                pronunciation: '[lʲɪˈput͡ɕkə]',
+                literal: 'lipučka = lepivka (od lepit)',
+                type: 'běžné',
+                origin: 'descriptive'
+            },
+            // Řečtina
             {
                 flag: '🇬🇷',
                 language: 'Řečtina',
+                langCode: 'el',
                 term: 'χριτς χρατς',
-                literal: 'hritch hratch (zvuk)',
-                type: 'hovorové'
+                pronunciation: '[xrits xrats]',
+                literal: 'zvukomalebné – zvuk trhání',
+                type: 'hovorové',
+                origin: 'sound'
             },
             {
                 flag: '🇬🇷',
                 language: 'Řečtina',
+                langCode: 'el',
                 term: 'velcro',
+                pronunciation: '[ˈvelkro]',
                 literal: 'obchodní název',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'brand'
             },
+            // Slovenština
+            {
+                flag: '🇸🇰',
+                language: 'Slovenština',
+                langCode: 'sk',
+                term: 'suchý zips',
+                pronunciation: '[ˈsuxiː ˈzips]',
+                literal: 'suchý = suchý, zips = zip',
+                type: 'běžné',
+                origin: 'descriptive'
+            },
+            // Slovinština
             {
                 flag: '🇸🇮',
                 language: 'Slovinština',
-                term: 'na ježeka',
-                literal: 'jako ježek',
-                type: 'hovorové'
+                langCode: 'sl',
+                term: 'ježek',
+                pronunciation: '[ˈjeːʒɛk]',
+                literal: 'ježek (zvíře)',
+                type: 'hovorové',
+                origin: 'hedgehog'
             },
+            // Srbština
+            {
+                flag: '🇷🇸',
+                language: 'Srbština',
+                langCode: 'sr',
+                term: 'чичак трака',
+                pronunciation: '[ˈtʃitʃak ˈtraka]',
+                literal: 'čičak = lopuch, traka = páska',
+                type: 'běžné',
+                origin: 'burdock'
+            },
+            // Španělština
             {
                 flag: '🇪🇸',
                 language: 'Španělština',
+                langCode: 'es',
                 term: 'velcro',
+                pronunciation: '[ˈbelkɾo]',
                 literal: 'obchodní název',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'brand'
             },
+            // Švédština
             {
                 flag: '🇸🇪',
                 language: 'Švédština',
+                langCode: 'sv',
                 term: 'kardborreband',
+                pronunciation: '[ˈkɑːɖˌbɔrːəˌband]',
                 literal: 'kardborre = lopuch, band = pás',
-                type: 'běžné'
+                type: 'běžné',
+                origin: 'burdock'
             },
+            // Turečtina
             {
-                flag: '🇬🇧',
-                language: 'Angličtina',
-                term: 'velcro',
-                literal: 'obchodní název',
-                type: 'běžné'
-            },
-            {
-                flag: '🇬🇧',
-                language: 'Angličtina',
-                term: 'hook-and-loop fastener',
-                literal: 'háček a smyčka',
-                type: 'oficiální'
+                flag: '🇹🇷',
+                language: 'Turečtina',
+                langCode: 'tr',
+                term: 'cırt cırt',
+                pronunciation: '[dʒɯrt dʒɯrt]',
+                literal: 'zvukomalebné – zvuk trhání',
+                type: 'hovorové',
+                origin: 'sound'
             }
         ];
 
-        // Seřadit podle jazyka
+        // Fun facts
+        const funFacts = [
+            "5 cm² suchého zipu udrží až 80 kg – to je váha dospělého člověka!",
+            "Astronauti Apollo si lepili suchý zip dovnitř helmy, aby si mohli poškrábat nos.",
+            "Georges de Mestral vynalezl v 12 letech patentované hračkové letadlo.",
+            "NASA suchý zip nevynalezla – jen ho zpopularizovala. Častý mýtus!",
+            "Americká armáda používá tichý suchý zip (o 95 % tišší). Výroba je utajená.",
+            "V roce 1984 David Letterman skákal na stěnu v obleku pokrytém suchým zipem.",
+            "Hodinky astronauta z Měsíce s páskem na suchý zip se prodaly za 1,3 milionu USD.",
+            "Vývoj suchého zipu trval 8 let – bavlna nefungovala, až nylon vše vyřešil.",
+            "Módní průmysl suchý zip zpočátku odmítal jako příliš \"nemoderní\".",
+            "Speciální suchý zip pro NASA vydrží teploty až 232 °C.",
+            "Slovo Velcro vzniklo spojením francouzských slov velours (samet) a crochet (háček).",
+            "Apollo 11 mělo 3 300 cm² suchého zipu uvnitř i vně vesmírného modulu."
+        ];
+
+        // Category configuration
+        const categories = {
+            burdock: { icon: '🌿', label: 'Lopuch', class: 'origin-burdock' },
+            sound: { icon: '🔊', label: 'Zvuk', class: 'origin-sound' },
+            hedgehog: { icon: '🦔', label: 'Ježek', class: 'origin-hedgehog' },
+            brand: { icon: '🏷️', label: 'Značka', class: 'origin-brand' },
+            descriptive: { icon: '📝', label: 'Popis', class: 'origin-descriptive' },
+            magic: { icon: '✨', label: 'Magie', class: 'origin-magic' }
+        };
+
+        // Sort by language
         data.sort((a, b) => a.language.localeCompare(b.language, 'cs'));
 
+        // DOM elements
         const cardGrid = document.getElementById('cardGrid');
         const searchInput = document.getElementById('searchInput');
         const resultsCount = document.getElementById('resultsCount');
+        const filterButtons = document.getElementById('filterButtons');
+        const funFactText = document.getElementById('funFactText');
+        const nextFactBtn = document.getElementById('nextFactBtn');
 
+        let currentFilter = 'all';
+        let currentFactIndex = Math.floor(Math.random() * funFacts.length);
+
+        // Initialize stats
+        document.getElementById('totalTerms').textContent = data.length;
+        document.getElementById('totalLanguages').textContent = new Set(data.map(item => item.language)).size;
+
+        // Render filter buttons
+        function renderFilterButtons() {
+            const counts = {};
+            data.forEach(item => {
+                counts[item.origin] = (counts[item.origin] || 0) + 1;
+            });
+
+            Object.entries(categories).forEach(([key, cat]) => {
+                const btn = document.createElement('button');
+                btn.className = 'filter-btn';
+                btn.setAttribute('data-filter', key);
+                btn.innerHTML = `${cat.icon} ${cat.label} <span class="count">${counts[key] || 0}</span>`;
+                filterButtons.appendChild(btn);
+            });
+        }
+
+        // Render cards
         function renderCards() {
             cardGrid.innerHTML = '';
-            data.forEach((item, index) => {
+            data.forEach(item => {
                 const card = document.createElement('article');
                 card.className = 'card';
                 card.setAttribute('role', 'listitem');
                 card.setAttribute('data-language', item.language.toLowerCase());
                 card.setAttribute('data-term', item.term.toLowerCase());
                 card.setAttribute('data-literal', item.literal.toLowerCase());
+                card.setAttribute('data-origin', item.origin);
+
+                const cat = categories[item.origin];
+                const pronunciationHtml = item.pronunciation
+                    ? `<div class="pronunciation">${item.pronunciation}</div>`
+                    : '';
 
                 card.innerHTML = `
-                    <span class="flag" aria-hidden="true">${item.flag}</span>
+                    <div class="card-header">
+                        <span class="flag" aria-hidden="true">${item.flag}</span>
+                        <span class="origin-badge ${cat.class}">${cat.icon} ${cat.label}</span>
+                    </div>
                     <div class="language">${item.language}</div>
-                    <div class="term" lang="${getLanguageCode(item.language)}">${item.term}</div>
+                    <div class="term" lang="${item.langCode}">${item.term}</div>
+                    ${pronunciationHtml}
                     <div class="literal">${item.literal}</div>
                     <span class="type">${item.type}</span>
                 `;
@@ -601,30 +1338,7 @@
             updateResultsCount();
         }
 
-        function getLanguageCode(language) {
-            const codes = {
-                'Čeština': 'cs',
-                'Němčina': 'de',
-                'Nizozemština': 'nl',
-                'Polština': 'pl',
-                'Švédština': 'sv',
-                'Estonština': 'et',
-                'Finština': 'fi',
-                'Rumunština': 'ro',
-                'Maďarština': 'hu',
-                'Italština': 'it',
-                'Francouzština': 'fr',
-                'Španělština': 'es',
-                'Angličtina': 'en',
-                'Norština': 'no',
-                'Řečtina': 'el',
-                'Lucemburština': 'lb',
-                'Slovinština': 'sl',
-                'Dánština': 'da'
-            };
-            return codes[language] || 'und';
-        }
-
+        // Filter cards
         function filterCards() {
             const searchTerm = searchInput.value.toLowerCase().trim();
             const cards = document.querySelectorAll('.card');
@@ -634,13 +1348,16 @@
                 const language = card.getAttribute('data-language');
                 const term = card.getAttribute('data-term');
                 const literal = card.getAttribute('data-literal');
+                const origin = card.getAttribute('data-origin');
 
-                const matches = searchTerm === '' ||
+                const matchesSearch = searchTerm === '' ||
                     language.includes(searchTerm) ||
                     term.includes(searchTerm) ||
                     literal.includes(searchTerm);
 
-                if (matches) {
+                const matchesFilter = currentFilter === 'all' || origin === currentFilter;
+
+                if (matchesSearch && matchesFilter) {
                     card.classList.remove('hidden');
                     visibleCount++;
                 } else {
@@ -653,19 +1370,16 @@
 
         function updateResultsCount(count, searchTerm) {
             const total = data.length;
-            if (!searchTerm) {
-                resultsCount.textContent = `Zobrazeno ${total} termínů z ${getUniqueLanguagesCount()} jazyků`;
+            hideNoResults();
+
+            if (!searchTerm && currentFilter === 'all') {
+                resultsCount.textContent = `Zobrazeno ${total} termínů z ${new Set(data.map(item => item.language)).size} jazyků`;
             } else if (count === 0) {
-                resultsCount.textContent = `Žádné výsledky pro "${searchTerm}"`;
+                resultsCount.textContent = `Žádné výsledky`;
                 showNoResults();
             } else {
                 resultsCount.textContent = `Nalezeno ${count} z ${total} termínů`;
-                hideNoResults();
             }
-        }
-
-        function getUniqueLanguagesCount() {
-            return new Set(data.map(item => item.language)).size;
         }
 
         function showNoResults() {
@@ -675,7 +1389,7 @@
                 noResults.innerHTML = `
                     <span class="no-results-icon" aria-hidden="true">🔍</span>
                     <p>Žádné výsledky nenalezeny</p>
-                    <p>Zkuste jiný vyhledávací výraz</p>
+                    <p>Zkuste jiný vyhledávací výraz nebo filtr</p>
                 `;
                 cardGrid.appendChild(noResults);
             }
@@ -683,20 +1397,26 @@
 
         function hideNoResults() {
             const noResults = document.querySelector('.no-results');
-            if (noResults) {
-                noResults.remove();
-            }
+            if (noResults) noResults.remove();
         }
 
-        // Debounce pro lepší výkon při psaní
+        // Fun fact rotation
+        function showFunFact() {
+            funFactText.textContent = funFacts[currentFactIndex];
+        }
+
+        function nextFunFact() {
+            currentFactIndex = (currentFactIndex + 1) % funFacts.length;
+            showFunFact();
+        }
+
+        // Event listeners
         let debounceTimer;
         searchInput.addEventListener('input', () => {
-            hideNoResults();
             clearTimeout(debounceTimer);
             debounceTimer = setTimeout(filterCards, 150);
         });
 
-        // Vymazání vyhledávání pomocí Escape
         searchInput.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
                 searchInput.value = '';
@@ -705,8 +1425,22 @@
             }
         });
 
-        // Inicializace
+        filterButtons.addEventListener('click', (e) => {
+            const btn = e.target.closest('.filter-btn');
+            if (!btn) return;
+
+            filterButtons.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentFilter = btn.getAttribute('data-filter');
+            filterCards();
+        });
+
+        nextFactBtn.addEventListener('click', nextFunFact);
+
+        // Initialize
+        renderFilterButtons();
         renderCards();
+        showFunFact();
     </script>
 </body>
 </html>
