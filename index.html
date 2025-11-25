@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suchý zip ve světě | Velcro Dictionary</title>
+
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="Jak se říká suchý zip v různých jazycích? Objevte zajímavé názvy pro Velcro z celého světa - od německého Klettverschluss po řecké χριτς χρατς.">
+    <meta name="keywords" content="suchý zip, velcro, klettverschluss, hook and loop, překlady, jazyky">
+    <meta name="author" content="Velcro Dictionary">
+    <meta name="robots" content="index, follow">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Suchý zip ve světě | Velcro Dictionary">
+    <meta property="og:description" content="Jak se říká suchý zip v různých jazycích? Objevte zajímavé názvy pro Velcro z celého světa.">
+    <meta property="og:locale" content="cs_CZ">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Suchý zip ve světě">
+    <meta name="twitter:description" content="Jak se říká suchý zip v různých jazycích?">
+
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#21808d" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#32b8c6" media="(prefers-color-scheme: dark)">
+
+    <!-- Favicon placeholder - nahraďte vlastním -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+
+    <style>
+        :root {
+            --color-background: rgba(252, 252, 249, 1);
+            --color-surface: rgba(255, 255, 253, 1);
+            --color-text: rgba(19, 52, 59, 1);
+            --color-text-secondary: rgba(98, 108, 113, 1);
+            --color-primary: rgba(33, 128, 141, 1);
+            --color-primary-hover: rgba(28, 108, 119, 1);
+            --color-border: rgba(94, 82, 64, 0.2);
+            --color-card-border: rgba(94, 82, 64, 0.12);
+            --color-focus: rgba(33, 128, 141, 0.4);
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.04), 0 2px 4px -1px rgba(0, 0, 0, 0.02);
+            --radius-base: 8px;
+            --radius-lg: 12px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --color-background: rgba(31, 33, 33, 1);
+                --color-surface: rgba(38, 40, 40, 1);
+                --color-text: rgba(245, 245, 245, 1);
+                --color-text-secondary: rgba(167, 169, 169, 0.7);
+                --color-primary: rgba(50, 184, 198, 1);
+                --color-primary-hover: rgba(70, 200, 214, 1);
+                --color-border: rgba(119, 124, 124, 0.3);
+                --color-card-border: rgba(119, 124, 124, 0.15);
+                --color-focus: rgba(50, 184, 198, 0.4);
+            }
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* Skip link pro přístupnost */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primary);
+            color: white;
+            padding: 8px 16px;
+            text-decoration: none;
+            border-radius: 0 0 var(--radius-base) 0;
+            z-index: 100;
+            transition: top 0.2s;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 32px;
+        }
+
+        h1 {
+            font-size: 32px;
+            margin: 0 0 8px 0;
+            font-weight: 600;
+            color: var(--color-text);
+        }
+
+        .subtitle {
+            font-size: 16px;
+            color: var(--color-text-secondary);
+            margin: 0;
+        }
+
+        .search-box {
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 16px;
+            font-size: 16px;
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-base);
+            background: var(--color-surface);
+            color: var(--color-text);
+            transition: border-color 150ms, box-shadow 150ms;
+        }
+
+        .search-input::placeholder {
+            color: var(--color-text-secondary);
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            box-shadow: 0 0 0 3px var(--color-focus);
+        }
+
+        .results-count {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            margin-bottom: 16px;
+            min-height: 21px;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: box-shadow 250ms, transform 250ms;
+        }
+
+        .card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+        }
+
+        .card:focus-within {
+            box-shadow: 0 0 0 3px var(--color-focus);
+        }
+
+        .card.hidden {
+            display: none;
+        }
+
+        .flag {
+            font-size: 36px;
+            margin-bottom: 12px;
+            display: block;
+            line-height: 1;
+        }
+
+        .language {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+        }
+
+        .term {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--color-text);
+            margin-bottom: 8px;
+            word-break: break-word;
+        }
+
+        .literal {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            font-style: italic;
+            margin-bottom: 4px;
+        }
+
+        .type {
+            font-size: 12px;
+            display: inline-block;
+            padding: 4px 8px;
+            background: rgba(33, 128, 141, 0.1);
+            color: var(--color-primary);
+            border-radius: 4px;
+            margin-top: 8px;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            .type {
+                background: rgba(50, 184, 198, 0.15);
+            }
+        }
+
+        .info {
+            background: var(--color-surface);
+            border: 1px solid var(--color-card-border);
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            margin-bottom: 32px;
+        }
+
+        .info h2 {
+            font-size: 20px;
+            margin: 0 0 16px 0;
+            color: var(--color-text);
+        }
+
+        .info-grid {
+            display: grid;
+            gap: 12px;
+        }
+
+        .info-item {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .info-label {
+            font-weight: 600;
+            color: var(--color-text);
+            min-width: 100px;
+        }
+
+        .info-value {
+            color: var(--color-text-secondary);
+            flex: 1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            color: var(--color-text-secondary);
+            font-size: 14px;
+            border-top: 1px solid var(--color-card-border);
+        }
+
+        footer a {
+            color: var(--color-primary);
+            text-decoration: none;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* No results message */
+        .no-results {
+            text-align: center;
+            padding: 48px 24px;
+            color: var(--color-text-secondary);
+            grid-column: 1 / -1;
+        }
+
+        .no-results-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                padding: 16px;
+            }
+
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            h1 {
+                font-size: 24px;
+            }
+
+            .info-item {
+                flex-direction: column;
+                gap: 4px;
+            }
+
+            .info-label {
+                min-width: auto;
+            }
+        }
+
+        /* Redukce animací pro uživatele s preferencí */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+            }
+
+            html {
+                scroll-behavior: auto;
+            }
+
+            .card:hover {
+                transform: none;
+            }
+        }
+
+        /* Print styles */
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            .search-box,
+            .results-count,
+            .skip-link {
+                display: none;
+            }
+
+            .card {
+                break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ccc;
+            }
+        }
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Přeskočit na obsah</a>
+
+    <div class="container">
+        <header>
+            <h1>Suchý zip ve světě</h1>
+            <p class="subtitle">Jak se říká "Velcro" v různých jazycích</p>
+        </header>
+
+        <main id="main-content">
+            <div class="search-box">
+                <input
+                    type="search"
+                    class="search-input"
+                    id="searchInput"
+                    placeholder="Hledat jazyk nebo termín..."
+                    aria-label="Vyhledávání v databázi termínů"
+                    aria-describedby="resultsCount"
+                    autocomplete="off"
+                >
+            </div>
+
+            <p class="results-count" id="resultsCount" aria-live="polite"></p>
+
+            <div class="grid" id="cardGrid" role="list"></div>
+
+            <section class="info" aria-labelledby="info-heading">
+                <h2 id="info-heading">O suchém zipu</h2>
+                <div class="info-grid">
+                    <div class="info-item">
+                        <span class="info-label">Vynálezce:</span>
+                        <span class="info-value">Georges de Mestral (Švýcarsko, 1948)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Inspirace:</span>
+                        <span class="info-value">Úbory lopuchu (Arctium), které se přichytávaly na srst psa a oblečení během procházky v Alpách</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Název VELCRO:</span>
+                        <span class="info-value">Pochází z francouzských slov "velours" (samet) a "crochet" (háček)</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="info-label">Princip:</span>
+                        <span class="info-value">Dvě textilní vrstvy – jedna s háčky, druhá se smyčkami. Háčky se zachytávají do smyček a vytvářejí pevné, ale snadno rozepínatelné spojení.</span>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <p>Vytvořeno s láskou k jazykům</p>
+        </footer>
+    </div>
+
+    <script>
+        const data = [
+            {
+                flag: '🇨🇿',
+                language: 'Čeština',
+                term: 'suchý zip',
+                literal: 'suchý = dry, zip = zipper',
+                type: 'běžné'
+            },
+            {
+                flag: '🇩🇰',
+                language: 'Dánština',
+                term: 'velcro',
+                literal: 'obchodní název',
+                type: 'běžné'
+            },
+            {
+                flag: '🇪🇪',
+                language: 'Estonština',
+                term: 'takjapael',
+                literal: 'takja = lopuch, pael = stuha',
+                type: 'oficiální'
+            },
+            {
+                flag: '🇪🇪',
+                language: 'Estonština',
+                term: 'käristi',
+                literal: 'od slovesa käristama = trhat (hlučně)',
+                type: 'hovorové'
+            },
+            {
+                flag: '🇫🇮',
+                language: 'Finština',
+                term: 'tarranauha',
+                literal: 'tarra = nálepka, nauha = stuha',
+                type: 'běžné'
+            },
+            {
+                flag: '🇫🇷',
+                language: 'Francouzština',
+                term: 'velcro',
+                literal: 'obchodní název (dospělí)',
+                type: 'běžné'
+            },
+            {
+                flag: '🇫🇷',
+                language: 'Francouzština',
+                term: 'scratch',
+                literal: 'zvuk při rozepnutí (děti)',
+                type: 'hovorové'
+            },
+            {
+                flag: '🇮🇹',
+                language: 'Italština',
+                term: 'chiusura a strappo',
+                literal: 'chiusura = uzávěr, strappo = trhnutí',
+                type: 'oficiální'
+            },
+            {
+                flag: '🇮🇹',
+                language: 'Italština',
+                term: 'velcro',
+                literal: 'obchodní název',
+                type: 'běžné'
+            },
+            {
+                flag: '🇱🇺',
+                language: 'Lucemburština',
+                term: 'Ritsch-Ratsch',
+                literal: 'zvukomalebné (zvuk trhání)',
+                type: 'hovorové'
+            },
+            {
+                flag: '🇭🇺',
+                language: 'Maďarština',
+                term: 'tépőzár',
+                literal: 'tépő = trhací, zár = zámek',
+                type: 'běžné'
+            },
+            {
+                flag: '🇩🇪',
+                language: 'Němčina',
+                term: 'Klettverschluss',
+                literal: 'Klette = lopuch, Verschluss = zámek',
+                type: 'oficiální'
+            },
+            {
+                flag: '🇳🇱',
+                language: 'Nizozemština',
+                term: 'klittenband',
+                literal: 'klitte = lopuch, band = pás',
+                type: 'běžné'
+            },
+            {
+                flag: '🇳🇴',
+                language: 'Norština',
+                term: 'borrelås',
+                literal: 'borre = lopuch, lås = zámek',
+                type: 'běžné'
+            },
+            {
+                flag: '🇵🇱',
+                language: 'Polština',
+                term: 'rzepy',
+                literal: 'od názvu rostliny lopuch (rzep)',
+                type: 'běžné'
+            },
+            {
+                flag: '🇷🇴',
+                language: 'Rumunština',
+                term: 'arici',
+                literal: 'arici = ježek',
+                type: 'hovorové'
+            },
+            {
+                flag: '🇬🇷',
+                language: 'Řečtina',
+                term: 'χριτς χρατς',
+                literal: 'hritch hratch (zvuk)',
+                type: 'hovorové'
+            },
+            {
+                flag: '🇬🇷',
+                language: 'Řečtina',
+                term: 'velcro',
+                literal: 'obchodní název',
+                type: 'běžné'
+            },
+            {
+                flag: '🇸🇮',
+                language: 'Slovinština',
+                term: 'na ježeka',
+                literal: 'jako ježek',
+                type: 'hovorové'
+            },
+            {
+                flag: '🇪🇸',
+                language: 'Španělština',
+                term: 'velcro',
+                literal: 'obchodní název',
+                type: 'běžné'
+            },
+            {
+                flag: '🇸🇪',
+                language: 'Švédština',
+                term: 'kardborreband',
+                literal: 'kardborre = lopuch, band = pás',
+                type: 'běžné'
+            },
+            {
+                flag: '🇬🇧',
+                language: 'Angličtina',
+                term: 'velcro',
+                literal: 'obchodní název',
+                type: 'běžné'
+            },
+            {
+                flag: '🇬🇧',
+                language: 'Angličtina',
+                term: 'hook-and-loop fastener',
+                literal: 'háček a smyčka',
+                type: 'oficiální'
+            }
+        ];
+
+        // Seřadit podle jazyka
+        data.sort((a, b) => a.language.localeCompare(b.language, 'cs'));
+
+        const cardGrid = document.getElementById('cardGrid');
+        const searchInput = document.getElementById('searchInput');
+        const resultsCount = document.getElementById('resultsCount');
+
+        function renderCards() {
+            cardGrid.innerHTML = '';
+            data.forEach((item, index) => {
+                const card = document.createElement('article');
+                card.className = 'card';
+                card.setAttribute('role', 'listitem');
+                card.setAttribute('data-language', item.language.toLowerCase());
+                card.setAttribute('data-term', item.term.toLowerCase());
+                card.setAttribute('data-literal', item.literal.toLowerCase());
+
+                card.innerHTML = `
+                    <span class="flag" aria-hidden="true">${item.flag}</span>
+                    <div class="language">${item.language}</div>
+                    <div class="term" lang="${getLanguageCode(item.language)}">${item.term}</div>
+                    <div class="literal">${item.literal}</div>
+                    <span class="type">${item.type}</span>
+                `;
+
+                cardGrid.appendChild(card);
+            });
+            updateResultsCount();
+        }
+
+        function getLanguageCode(language) {
+            const codes = {
+                'Čeština': 'cs',
+                'Němčina': 'de',
+                'Nizozemština': 'nl',
+                'Polština': 'pl',
+                'Švédština': 'sv',
+                'Estonština': 'et',
+                'Finština': 'fi',
+                'Rumunština': 'ro',
+                'Maďarština': 'hu',
+                'Italština': 'it',
+                'Francouzština': 'fr',
+                'Španělština': 'es',
+                'Angličtina': 'en',
+                'Norština': 'no',
+                'Řečtina': 'el',
+                'Lucemburština': 'lb',
+                'Slovinština': 'sl',
+                'Dánština': 'da'
+            };
+            return codes[language] || 'und';
+        }
+
+        function filterCards() {
+            const searchTerm = searchInput.value.toLowerCase().trim();
+            const cards = document.querySelectorAll('.card');
+            let visibleCount = 0;
+
+            cards.forEach(card => {
+                const language = card.getAttribute('data-language');
+                const term = card.getAttribute('data-term');
+                const literal = card.getAttribute('data-literal');
+
+                const matches = searchTerm === '' ||
+                    language.includes(searchTerm) ||
+                    term.includes(searchTerm) ||
+                    literal.includes(searchTerm);
+
+                if (matches) {
+                    card.classList.remove('hidden');
+                    visibleCount++;
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+
+            updateResultsCount(visibleCount, searchTerm);
+        }
+
+        function updateResultsCount(count, searchTerm) {
+            const total = data.length;
+            if (!searchTerm) {
+                resultsCount.textContent = `Zobrazeno ${total} termínů z ${getUniqueLanguagesCount()} jazyků`;
+            } else if (count === 0) {
+                resultsCount.textContent = `Žádné výsledky pro "${searchTerm}"`;
+                showNoResults();
+            } else {
+                resultsCount.textContent = `Nalezeno ${count} z ${total} termínů`;
+                hideNoResults();
+            }
+        }
+
+        function getUniqueLanguagesCount() {
+            return new Set(data.map(item => item.language)).size;
+        }
+
+        function showNoResults() {
+            if (!document.querySelector('.no-results')) {
+                const noResults = document.createElement('div');
+                noResults.className = 'no-results';
+                noResults.innerHTML = `
+                    <span class="no-results-icon" aria-hidden="true">🔍</span>
+                    <p>Žádné výsledky nenalezeny</p>
+                    <p>Zkuste jiný vyhledávací výraz</p>
+                `;
+                cardGrid.appendChild(noResults);
+            }
+        }
+
+        function hideNoResults() {
+            const noResults = document.querySelector('.no-results');
+            if (noResults) {
+                noResults.remove();
+            }
+        }
+
+        // Debounce pro lepší výkon při psaní
+        let debounceTimer;
+        searchInput.addEventListener('input', () => {
+            hideNoResults();
+            clearTimeout(debounceTimer);
+            debounceTimer = setTimeout(filterCards, 150);
+        });
+
+        // Vymazání vyhledávání pomocí Escape
+        searchInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                searchInput.value = '';
+                filterCards();
+                searchInput.blur();
+            }
+        });
+
+        // Inicializace
+        renderCards();
+    </script>
+</body>
+</html>
